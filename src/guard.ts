@@ -132,7 +132,9 @@ export function judge(input: any, codex = false): { ask: string | null; deny?: s
     let text = m[1]; const at = m.index + m[0].length - m[1].length; const q = cmd[at - 1];
     if (q === '"' || q === "'") { const end = cmd.indexOf(q, at); if (end > at) text = cmd.slice(at, end); }
     else { const more = /^(?:\\.|[^\s"'`;|&()<>\\])*/.exec(cmd.slice(at)); if (more && more[0].includes('\\')) text = more[0].replace(/\\(.)/g, '$1'); }
-    const p = tilde(text); if (!path.isAbsolute(p) || /^\/+$/.test(p) || SYSTEM_PROGRAMS.test(p)) continue;
+    const p = tilde(text); if (!path.isAbsolute(p) || /^\/+$/.test(p)) continue;
+    // A system program is skipped only where it is the program being RUN (first word of a command); as something written to, it is checked like any other place.
+    if (SYSTEM_PROGRAMS.test(p) && /(?:^|(?<!>)[|&]|[;(\n])\s*(?:(?:sudo|env|nice|time|exec|command|xargs|then|do|else)\s+|[A-Za-z_]\w*=\S*\s+)*$/.test(cmd.slice(0, at).replace(/["']$/, ''))) continue;
     { const top = p.split('/')[1] || ''; if (/^[\w.-]+$/.test(top) && !fs.existsSync('/' + top) && process.getuid?.() !== 0 && !/\bsudo\b/.test(cmd)) continue; } // a web address path such as /api/status: no such top folder on this machine, and one cannot be made without sudo
     // Read on to a closing quote, a sed script's tail (`…/g' -e 's/…`) looks like a path. Neither its first folder nor the unstretched one exists, so nothing can be written there.
     { const top = p.split('/')[1] || ''; const short = m[1].split('/')[1] || ''; if (text !== m[1] && m[1].startsWith('/') && !/[$*?[\]{}~]/.test(top) && !fs.existsSync('/' + top) && /^[\w.-]+$/.test(short) && !fs.existsSync('/' + short) && process.getuid?.() !== 0 && !/\bsudo\b/.test(cmd)) continue; }

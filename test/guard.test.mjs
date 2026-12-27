@@ -118,6 +118,9 @@ test('the guard asks before a write outside the project and is silent for ordina
   assert.equal(B(`sed -i '' -E -e 's/I couldn'"'"'t/I couldn’t/g' -e 's/"It'"'"'s free\\."/"It’s free."/g' -e 's/I don'"'"'t know/I don’t know/g' notes.txt`), 'allow', 'a sed script is not a place');
   assert.equal(B(`sed -i '' -e 's/"a"/"b"/g' -e 's/x/y/' /etc/aether-test-target.txt`), 'ask', 'the same script aimed at a file outside the project still asks');
   assert.equal(B(`echo x > "/etc/aether test/target.txt"`), 'ask', 'a real outside folder inside quotes still asks');
+  // a system program folder is skipped only as the program being run, never as a place written to
+  for (const c of ['cp tool /usr/local/bin/tool', 'echo x >| /usr/local/bin/aether-test', 'echo x >& /usr/local/bin/aether-test', 'mv build/env /usr/local/bin/env', 'install my-time /usr/local/bin/time', 'echo x > /usr/local/bin/aether-test', 'mv a /opt/homebrew/bin/b', 'tee /usr/local/bin/x < in.txt']) assert.equal(B(c), 'ask', c);
+  for (const c of ['/usr/bin/env node build.js > out.txt', 'FOO=1 /usr/bin/python3 make.py > out.txt', 'ls && /opt/homebrew/bin/node gen.js > out.txt', '"/usr/bin/python3" make.py > out.txt']) assert.equal(B(c), 'allow', c);
   assert.equal(B(`cp ${out} src/copied.txt`), 'allow', 'copying INTO the project writes nothing outside'); assert.equal(B(`cp ${out} src/a.txt; rm ${out}`), 'ask'); assert.equal(B(`cp -t ${s.env.HOME} README.md`), 'ask');
   for (const c of [`cp README.md "${out}"`, `cp README.md ${out} # x`, `cp --target-directory=${s.env.HOME} README.md`, `cp --t=${s.env.HOME} README.md`, 'cp README.md .git/hooks/pre-commit', 'cp README.md .claude/settings.json', 'cp README.md ../escaped.txt', 'cp README.md linked/x.txt', `cp README.md ${s.env.HOME}`]) assert.equal(B(c), 'ask', c);
   for (const c of [`cp README.md ${out}\nrm src/a.txt`, 'cp README.md ~nobody/x', 'cp README.md ~-/x', `cp -R ${s.env.HOME}/stuff .`]) assert.equal(B(c), 'ask', c);

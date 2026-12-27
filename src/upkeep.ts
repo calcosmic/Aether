@@ -3,7 +3,7 @@
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { inputFile, realPath, InputRefused, Args, str, list, now, sha, exists, readJson, readFile, writeJson, writeAtomic, walk, home, safeUnder, slug, cut, daysSince, local } from './util.ts';
+import { inputFile, realPath, InputRefused, Args, str, list, now, sha, exists, readJson, readFile, readPlain, writeJson, writeAtomic, walk, home, safeUnder, slug, cut, daysSince, local } from './util.ts';
 import { Colony, checkChain, readEvents, appendEvent, savePoint, rollBack } from './store.ts';
 import { ensure } from './core.ts';
 import { spawnState } from './helpers.ts';
@@ -26,7 +26,7 @@ export function report(c: Colony, a: Args): any {
 const safeList = (d: string): string[] => { try { return fs.readdirSync(d).filter((f) => !f.startsWith('.')).sort(); } catch { return []; } };
 // A body given as --file: the text itself when it came from stdin ("--file -"), else the file's contents.
 export function bodyOf(v: string): string { return v.length < 1024 && !v.includes('\n') && exists(v) && fs.statSync(v).isFile() ? readFile(inputFile(v)) : v; }
-export function latestReport(c: Colony, kind: string): string { const dir = KIND_DIR[kind] || 'reports'; const fs_ = safeList(c.p(dir)).filter((f) => dir !== 'reports' || f.startsWith(kind)); return fs_.length ? readFile(c.p(dir, fs_[fs_.length - 1])) : ''; }
+export function latestReport(c: Colony, kind: string): string { const dir = KIND_DIR[kind] || 'reports'; const fs_ = safeList(c.p(dir)).filter((f) => dir !== 'reports' || f.startsWith(kind)); return fs_.length ? readPlain(c.p(dir, fs_[fs_.length - 1]), c.dir) : ''; }
 
 // ---- backups ---------------------------------------------------------------------------
 const RECORD = (rel: string): boolean => !/^(chambers|backups|restore|lastgood|evidence|snapshots|\.lock)(\/|$)/.test(rel) && /\.(json|jsonl)$/.test(rel);
