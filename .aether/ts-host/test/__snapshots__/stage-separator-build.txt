@@ -1,2 +1,0 @@
-──── 🔨 Spawning 1 Builder in parallel ────
-  🔨🐜 Builder [sonnet] Bolt-69  Align TS ceremony adapter lifecycle snapshots with Go contract names •

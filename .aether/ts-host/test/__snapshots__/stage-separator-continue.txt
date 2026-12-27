@@ -1,2 +1,0 @@
-──── 👁️ Spawning 1 Watcher in serial ────
-  👁️🐜 Watcher [sonnet] Keen-37  Verify TS ceremony adapter lifecycle snapshots •

@@ -1,0 +1,19 @@
+{
+  "name": "aether-colony",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "description": "Aether: a colony of helper agents for Claude Code and the Codex CLI. One plans, others build, others check.",
+  "type": "module",
+  "bin": { "aether-colony": "bin/aether-colony.mjs" },
+  "files": ["bin", "adapters", "agents", "commands", "contract", "library", "playbooks", "skills", "install.mjs", "settings.fragment.json", "README.md", "LICENSE", "DISCLAIMER.md"],
+  "scripts": {
+    "build": "node src/build.mjs",
+    "typecheck": "node typecheck.mjs",
+    "test": "for f in test/*.test.mjs; do nice -n 15 node --test \"$f\" || exit 1; done"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/calcosmic/Aether.git" },
+  "homepage": "https://github.com/calcosmic/Aether#readme",
+  "bugs": { "url": "https://github.com/calcosmic/Aether/issues" },
+  "keywords": ["aether", "aether-colony", "ai", "agents", "multi-agent", "claude-code", "codex"],
+  "engines": { "node": ">=20" }
+}

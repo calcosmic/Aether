@@ -1,3 +1,0 @@
----
----
-{emoji} {label} {name}  {task}
