@@ -119,4 +119,4 @@ Apache-2.0. See `LICENSE`, and `DISCLAIMER.md` before you rely on it.
 
 ## The earlier Aether
 
-Before version 2, Aether was a Go program with `/ant-…` commands. That code is no longer on the main branch. It is kept whole in this repository's history: the tag `last-go-version` is its final state, and its published releases and the `aether-colony@1` npm package still work as they did. It gets no further updates.
+Before version 6, Aether was a Go program (and, before that, a set of shell scripts) with `/ant-…` commands. That code is no longer on the main branch. It is kept whole in this repository's history: the tag `last-go-version` is its final state, and its published releases and the older `aether-colony` versions on npm (for example `npx aether-colony@1`) still work as they did. It gets no further updates.
