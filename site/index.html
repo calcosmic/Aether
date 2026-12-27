@@ -35,7 +35,7 @@
              class="nav-hide-mobile">GitHub</a>
         </li>
         <li>
-          <a href="https://github.com/calcosmic/Aether/releases?utm_source=site&utm_medium=web&utm_campaign=aether"
+          <a href="https://github.com/calcosmic/Aether?utm_source=site&utm_medium=web&utm_campaign=aether#install"
              target="_blank"
              rel="noopener noreferrer"
              class="nav-cta">Get Aether</a>
@@ -61,12 +61,12 @@
         learn from every build — so each project gets smarter over time.
       </p>
       <div class="hero-actions">
-        <a href="https://github.com/calcosmic/Aether/releases?utm_source=site&utm_medium=web&utm_campaign=aether"
+        <a href="https://github.com/calcosmic/Aether?utm_source=site&utm_medium=web&utm_campaign=aether#install"
            target="_blank"
            rel="noopener noreferrer"
            class="btn btn-primary plausible-event-name=Install+Click">
           <span aria-hidden="true">📦</span>
-          Get the Binary
+          Install guide
         </a>
         <a href="https://github.com/calcosmic/Aether?utm_source=site&utm_medium=web&utm_campaign=aether"
            target="_blank"
@@ -79,13 +79,15 @@
 
       <div class="mt-48">
         <div class="code-block" role="region" aria-label="Quick start command">
-          <span class="prompt">$ </span><span class="command">go install github.com/calcosmic/Aether@latest</span>
+          <span class="prompt">$ </span><span class="command">npx aether-colony</span>
           <br />
-          <span class="prompt">$ </span><span class="command">aether install</span>
+          <span class="comment"># then, in Claude Code, inside your project:</span>
           <br />
-          <span class="prompt">$ </span><span class="command">aether init "Build my next big thing"</span>
+          <span class="prompt">&gt; </span><span class="command">/aether-lay-eggs</span>
           <br />
-          <span class="comment"># Colony started. Workers spawned. Building.</span>
+          <span class="prompt">&gt; </span><span class="command">/aether-init "Build my next big thing"</span>
+          <br />
+          <span class="comment"># Using Codex? npx aether-colony codex</span>
         </div>
       </div>
     </section>
@@ -114,7 +116,7 @@
           <div class="card-icon" aria-hidden="true">⚡</div>
           <div class="card-title">Parallel Workers</div>
           <div class="card-body">
-            Builder, Watcher, Scout, and 21 other specialist agents work
+            Builder, Watcher, Scout, and 30 other specialist agents work
             in coordinated waves — each focused on their caste.
           </div>
         </div>
@@ -146,7 +148,7 @@
           <div class="card-icon" aria-hidden="true">🚀</div>
           <div class="card-title">Autopilot Mode</div>
           <div class="card-body">
-            <code>/ant-run</code> chains build, verify, and advance
+            <code>/aether-run</code> chains build, verify, and advance
             automatically — pausing only when your input genuinely matters.
           </div>
         </div>
@@ -166,13 +168,13 @@
         <div>
           <div class="code-block" role="region" aria-label="Aether workflow commands">
             <span class="comment"># 1. Initialise your colony</span><br />
-            <span class="prompt">$ </span><span class="command">aether init "Build payment flow"</span><br />
+            <span class="prompt">&gt; </span><span class="command">/aether-init "Build payment flow"</span><br />
             <br />
             <span class="comment"># 2. Plan phases automatically</span><br />
-            <span class="prompt">$ </span><span class="command">aether plan</span><br />
+            <span class="prompt">&gt; </span><span class="command">/aether-plan</span><br />
             <br />
             <span class="comment"># 3. Build and advance</span><br />
-            <span class="prompt">$ </span><span class="command">aether build 1</span><br />
+            <span class="prompt">&gt; </span><span class="command">/aether-build 1</span><br />
             <br />
             <span class="comment"># Workers build, test, and verify</span><br />
             <span class="comment"># each phase — then advance</span>
@@ -181,7 +183,7 @@
         <div>
           <div class="card" style="height: 100%;">
             <div class="card-icon" aria-hidden="true">🗺️</div>
-            <div class="card-title">24 Specialist Agents</div>
+            <div class="card-title">33 Specialist Agents</div>
             <div class="card-body" style="margin-top: 12px;">
               <p>Each agent has a defined caste:</p>
               <ul style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
@@ -190,7 +192,7 @@
                 <li><strong style="color: var(--color-text);">Scout</strong> — researches context</li>
                 <li><strong style="color: var(--color-text);">Chaos</strong> — breaks things intentionally</li>
                 <li><strong style="color: var(--color-text);">Gatekeeper</strong> — security gate</li>
-                <li style="color: var(--color-text-dim);">…and 19 more</li>
+                <li style="color: var(--color-text-dim);">…and 28 more</li>
               </ul>
             </div>
           </div>
@@ -205,19 +207,19 @@
       </h2>
       <div class="grid-3 mt-48">
         <div class="stat-block">
-          <div class="stat-value">24</div>
+          <div class="stat-value">33</div>
           <div class="stat-label">Specialist Agents</div>
           <div class="stat-note">Builder to Gatekeeper</div>
         </div>
         <div class="stat-block">
-          <div class="stat-value">45</div>
+          <div class="stat-value">57</div>
           <div class="stat-label">Slash Commands</div>
-          <div class="stat-note">Claude Code + OpenCode</div>
+          <div class="stat-note">Claude Code + Codex</div>
         </div>
         <div class="stat-block">
-          <div class="stat-value">500+</div>
+          <div class="stat-value">250+</div>
           <div class="stat-label">Tests</div>
-          <div class="stat-note">Always green</div>
+          <div class="stat-note">Run on every change</div>
         </div>
       </div>
     </section>
@@ -227,16 +229,16 @@
       <div class="section-eyebrow">Get started in 60 seconds</div>
       <h2 class="section-title" id="cta-heading">Ready to build with the colony?</h2>
       <p class="section-body" style="margin: 0 auto 40px;">
-        Install the binary, point it at your project, and let the colony
+        Run one command, open your project, and let the colony
         coordinate your AI agents from day one.
       </p>
       <div class="hero-actions">
-        <a href="https://github.com/calcosmic/Aether/releases?utm_source=site&utm_medium=web&utm_campaign=aether"
+        <a href="https://github.com/calcosmic/Aether?utm_source=site&utm_medium=web&utm_campaign=aether#install"
            target="_blank"
            rel="noopener noreferrer"
            class="btn btn-primary plausible-event-name=Install+Click">
           <span aria-hidden="true">📦</span>
-          View Releases
+          Install guide
         </a>
         <a href="sponsor.html" class="btn btn-outline">
           <span aria-hidden="true">💛</span>
@@ -261,13 +263,13 @@
              rel="noopener noreferrer">GitHub</a>
         </li>
         <li>
-          <a href="https://github.com/calcosmic/Aether/releases?utm_source=site&utm_medium=web&utm_campaign=aether"
+          <a href="https://github.com/calcosmic/Aether?utm_source=site&utm_medium=web&utm_campaign=aether#install"
              target="_blank"
-             rel="noopener noreferrer">Releases</a>
+             rel="noopener noreferrer">Install</a>
         </li>
       </ul>
       <p class="footer-copy">
-        &copy; 2026 Aether Ant Colony. Released under the MIT License.
+        &copy; 2026 Aether Ant Colony. Released under the Apache-2.0 License.
       </p>
     </div>
   </footer>

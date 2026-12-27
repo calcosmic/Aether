@@ -97,6 +97,15 @@ export function readJson<T = any>(file: string, fallback: T): T {
 export function readFile(file: string, fallback = ''): string {
   try { return fs.readFileSync(file, 'utf8'); } catch { return fallback; }
 }
+// For a file whose text is handed on to a helper or drawn on a screen (a report, an archived page): a link is not followed,
+// so a link planted among the records cannot pull a file from somewhere else into a brief.
+export function readPlain(file: string, base: string, fallback = ''): string {
+  try {
+    if (!fs.lstatSync(file).isFile()) return fallback; // the file itself is a link (or not a file)
+    const real = fs.realpathSync(file); const root = fs.realpathSync(base); // a folder on the way that is a link leading out of the base
+    return real.startsWith(root + path.sep) ? fs.readFileSync(real, 'utf8') : fallback;
+  } catch { return fallback; }
+}
 // Write to a temporary file beside the target, then rename: a crash never leaves half a record.
 export function writeAtomic(file: string, data: string): void {
   fs.mkdirSync(path.dirname(file), { recursive: true });

@@ -175,6 +175,16 @@ function readFile(file, fallback = "") {
     return fallback;
   }
 }
+function readPlain(file, base, fallback = "") {
+  try {
+    if (!fs.lstatSync(file).isFile()) return fallback;
+    const real2 = fs.realpathSync(file);
+    const root = fs.realpathSync(base);
+    return real2.startsWith(root + path.sep) ? fs.readFileSync(real2, "utf8") : fallback;
+  } catch {
+    return fallback;
+  }
+}
 function writeAtomic(file, data) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.tmp-${process.pid}`;
@@ -1568,7 +1578,8 @@ function judge(input, codex = false) {
       if (more && more[0].includes("\\")) text = more[0].replace(/\\(.)/g, "$1");
     }
     const p = tilde(text);
-    if (!path5.isAbsolute(p) || /^\/+$/.test(p) || SYSTEM_PROGRAMS.test(p)) continue;
+    if (!path5.isAbsolute(p) || /^\/+$/.test(p)) continue;
+    if (SYSTEM_PROGRAMS.test(p) && /(?:^|(?<!>)[|&]|[;(\n])\s*(?:(?:sudo|env|nice|time|exec|command|xargs|then|do|else)\s+|[A-Za-z_]\w*=\S*\s+)*$/.test(cmd.slice(0, at).replace(/["']$/, ""))) continue;
     {
       const top = p.split("/")[1] || "";
       if (/^[\w.-]+$/.test(top) && !fs5.existsSync("/" + top) && process.getuid?.() !== 0 && !/\bsudo\b/.test(cmd)) continue;
@@ -2501,7 +2512,7 @@ function chamberIntegrity(ch) {
 }
 function chamberPage(ch) {
   for (const f of [...SEAL_PAGES, "completion-report.md"]) {
-    const t = readFile(path7.join(ch.path, f));
+    const t = readPlain(path7.join(ch.path, f), ch.path);
     if (t) return t;
   }
   if (ch.shape === "ts") {
@@ -2958,7 +2969,7 @@ function hive(c2, a2) {
     const text = a2.pos.slice(1).join(" ");
     let id = "";
     homeUpdate("hive", { lessons: [] }, (h) => {
-      const e = { id: nextId(h.lessons, "h"), text, category: str(a2.flags.category, guessCategory(text)), kind: str(a2.flags.kind, c2.isSetup ? c2.get("project").kind : "general"), confirmations: Math.max(0, STRENGTH.indexOf(str(a2.flags.strength, "habit"))), projects: [], added_at: now() };
+      const e = { id: nextId(h.lessons, "h"), text, category: str(a2.flags.category, guessCategory(text)), kind: str(a2.flags.kind, c2.isSetup ? c2.get("project").kind : "general"), confirmations: 0, projects: [], added_at: now(), origin: "added by hand" };
       h.lessons.push(e);
       id = e.id;
     });
@@ -3648,7 +3659,7 @@ function survey(c2, a2) {
   }
   if (sub === "load" && a2.pos[1]) names = names.filter((n) => n.replace(/\.md$/, "").toLowerCase() === a2.pos[1].replace(/\.md$/, "").toLowerCase());
   const reports = names.map((f) => {
-    const t = readFile(path9.join(dir, f));
+    const t = readPlain(path9.join(dir, f), c2.dir);
     return { name: f.replace(/\.md$/, ""), chars: t.length, age_days: Math.floor(daysSince(fs8.statSync(path9.join(dir, f)).mtime.toISOString())), text: sub === "list" ? void 0 : t.slice(0, max) };
   });
   return { reports, fresh: reports.length > 0 && reports.every((r) => r.age_days < 14), text: reports.map((r) => `## ${r.name}
@@ -4374,7 +4385,7 @@ function bodyOf(v) {
 function latestReport(c2, kind) {
   const dir = KIND_DIR[kind] || "reports";
   const fs_ = safeList(c2.p(dir)).filter((f) => dir !== "reports" || f.startsWith(kind));
-  return fs_.length ? readFile(c2.p(dir, fs_[fs_.length - 1])) : "";
+  return fs_.length ? readPlain(c2.p(dir, fs_[fs_.length - 1]), c2.dir) : "";
 }
 var RECORD = (rel2) => !/^(chambers|backups|restore|lastgood|evidence|snapshots|\.lock)(\/|$)/.test(rel2) && /\.(json|jsonl)$/.test(rel2);
 function backup(c2, why) {

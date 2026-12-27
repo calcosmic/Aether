@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import { knowHowBrief } from './skills.ts';
 import * as path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { readText, inputFile, realPath, insideOf, Args, str, num, list, csv, extra, jsonBody, git, now, sha, exists, home, readJson, readFile, writeJson, cut, nextId, daysSince, plural, safeUnder, local, walk, writeAtomic } from './util.ts';
+import { readText, inputFile, realPath, insideOf, Args, str, num, list, csv, extra, jsonBody, git, now, sha, exists, home, readJson, readFile, readPlain, writeJson, cut, nextId, daysSince, plural, safeUnder, local, walk, writeAtomic } from './util.ts';
 import { installSecretHook, secretHookState } from './guard.ts';
 import { checkPlan, planLines, narrowed, isMake, filesOk, NO_CHECKS, CheckCmd } from './checks.ts';
 import { Colony, type Tree, register, tree, savePoint, rollBack, isHash, readTree, changedBetween, phases, phaseNo, currentPhase, phaseAt, measure, phaseLabel, evidenceFor, activeNotes, noteStrength,
@@ -317,7 +317,7 @@ export function survey(c: Colony, a: Args): any {
   }
   const max = num(a.flags.max, 4000)!; let names: string[] = []; try { names = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort(); } catch { /* none yet */ }
   if (sub === 'load' && a.pos[1]) names = names.filter((n) => n.replace(/\.md$/, '').toLowerCase() === a.pos[1].replace(/\.md$/, '').toLowerCase());
-  const reports = names.map((f) => { const t = readFile(path.join(dir, f)); return { name: f.replace(/\.md$/, ''), chars: t.length, age_days: Math.floor(daysSince(fs.statSync(path.join(dir, f)).mtime.toISOString())), text: sub === 'list' ? undefined : t.slice(0, max) }; });
+  const reports = names.map((f) => { const t = readPlain(path.join(dir, f), c.dir); return { name: f.replace(/\.md$/, ''), chars: t.length, age_days: Math.floor(daysSince(fs.statSync(path.join(dir, f)).mtime.toISOString())), text: sub === 'list' ? undefined : t.slice(0, max) }; });
   return { reports, fresh: reports.length > 0 && reports.every((r) => r.age_days < 14), text: reports.map((r) => `## ${r.name}\n${r.text || ''}`).join('\n\n') };
 }
 

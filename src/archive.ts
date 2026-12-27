@@ -4,7 +4,7 @@ import { secretHookState, HONEST } from './guard.ts';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as os from 'node:os';
-import { Args, str, num, csv, now, sha, exists, readJson, readFile, writeJson, cut, slug, walk, git, confine, local, home, safeUnder } from './util.ts';
+import { Args, str, num, csv, now, sha, exists, readJson, readFile, readPlain, writeJson, cut, slug, walk, git, confine, local, home, safeUnder } from './util.ts';
 import { importedSource, Colony, register, tree, readTree, changedBetween, phases, phaseNo, currentPhase, measure, activeNotes, noteStrength, computeNext, milestone, checkChain, openFlags, lessonLine, lessonTrust, topLessons, flagOpen } from './store.ts';
 import { ensure, writeContext, unaskedChecks, settleFlags } from './core.ts';
 import { addNote, importNote, addLesson, promoteLists, shareCandidates, universalSuggestions, makeUniversal, oldLessons } from './memory.ts';
@@ -225,7 +225,7 @@ export function chamberIntegrity(ch: Chamber): { ok: boolean | null; checked: nu
   const bad = verifyEntries(ch.path, entries); return { ok: bad.length === 0, checked: entries.length, mismatched: bad, note: bad.length ? `${bad.length} of ${entries.length} files differ from when they were archived` : `all ${entries.length} files match` };
 }
 export function chamberPage(ch: Chamber): string {
-  for (const f of [...SEAL_PAGES, 'completion-report.md']) { const t = readFile(path.join(ch.path, f)); if (t) return t; }
+  for (const f of [...SEAL_PAGES, 'completion-report.md']) { const t = readPlain(path.join(ch.path, f), ch.path); if (t) return t; }
   if (ch.shape === 'ts') { const pj = readJson<any>(path.join(ch.path, 'state', 'project', 'project.json'), {}); return [`Goal: ${ch.goal}`, `Outcome: ${ch.outcome}`, ...(pj.plan?.phases || []).map((p: any) => `- Phase ${p.number}: ${p.name} [${p.status}]`)].join('\n'); }
   return '';
 }

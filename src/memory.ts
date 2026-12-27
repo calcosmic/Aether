@@ -224,7 +224,7 @@ export function hive(c: Colony, a: Args): any {
   if (sub === 'list') { const ls = homeGet('hive', { lessons: [] }).lessons.filter((h: any) => !a.flags.kind || h.kind === str(a.flags.kind)); return { lessons: ls.map((h: any) => ({ ...h, strength: lessonStrength(h), line: lessonLine(h) })), total: ls.length }; }
   if (sub === 'add') {
     const text = a.pos.slice(1).join(' '); let id = '';
-    homeUpdate('hive', { lessons: [] }, (h) => { const e = { id: nextId(h.lessons, 'h'), text, category: str(a.flags.category, guessCategory(text)), kind: str(a.flags.kind, c.isSetup ? c.get('project').kind : 'general'), confirmations: Math.max(0, STRENGTH.indexOf(str(a.flags.strength, 'habit'))), projects: [], added_at: now() }; h.lessons.push(e); id = e.id; });
+    homeUpdate('hive', { lessons: [] }, (h) => { const e = { id: nextId(h.lessons, 'h'), text, category: str(a.flags.category, guessCategory(text)), kind: str(a.flags.kind, c.isSetup ? c.get('project').kind : 'general'), confirmations: 0, projects: [], added_at: now(), origin: 'added by hand' }; /* always the weakest: a lesson earns strength by being confirmed in projects, never by the word of whoever adds it */ h.lessons.push(e); id = e.id; });
     return { id, text };
   }
   if (sub === 'import') {

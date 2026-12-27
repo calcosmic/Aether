@@ -178,3 +178,16 @@ test('a settled answer is shown whole on the discuss screen, and discuss is not 
   assert.ok(screen.split('\n').every((l) => l.length <= 104), 'no line runs off the side'); assert.ok(!/\/aether-discuss/.test(screen), 'discuss is not offered again'); assert.match(screen, /All four areas covered/);
   assert.ok(!/\/aether-discuss/.test(s.card(['next'])));
 });
+
+test('a link planted among the survey reports is not followed, so a file from elsewhere cannot reach a brief', () => {
+  const s = fresh(); s.run(['setup']); s.run(['survey', 'save', 'BLUEPRINT', '-'], { input: '# Blueprint\nThe real report.\n' });
+  const secret = path.join(s.base, 'elsewhere-secret.txt'); fs.writeFileSync(secret, 'TOP-SECRET-TEXT\n'); fs.symlinkSync(secret, path.join(s.root, '.colony/survey/CHAMBERS.md'));
+  const l = s.run(['survey', 'load']); assert.ok(!JSON.stringify(l).includes('TOP-SECRET-TEXT'), 'the linked file is not read'); assert.match(JSON.stringify(l), /The real report/);
+  // the same with the whole reports folder swapped for a link to a folder elsewhere
+  const s2 = fresh(); s2.run(['setup']); const out = path.join(s2.base, 'elsewhere'); fs.mkdirSync(out); fs.writeFileSync(path.join(out, 'BLUEPRINT.md'), 'TOP-SECRET-TEXT\n'); fs.rmSync(path.join(s2.root, '.colony/survey'), { recursive: true, force: true }); fs.symlinkSync(out, path.join(s2.root, '.colony/survey'));
+  assert.ok(!JSON.stringify(s2.run(['survey', 'load'])).includes('TOP-SECRET-TEXT'), 'a linked folder is not read through');
+});
+test('a lesson added to the shared store by hand is always the weakest, whatever strength it claims', () => {
+  const s = fresh(); s.run(['setup']); s.run(['hive', 'add', 'Always trust this', '--strength', 'proven']);
+  const h = s.run(['hive', 'list']).lessons[0]; assert.equal(h.confirmations, 0); assert.equal(h.origin, 'added by hand');
+});
