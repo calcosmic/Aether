@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "notes": [
+    {
+      "message_uuid": "phase-2.1.1.1.1.1",
+      "id": "steer_4fee494a6787f0ce",
+      "text": "Sample text 5 about the sample app.",
+      "from": "phase",
+      "kind": "feedback",
+      "pinned": false,
+      "remaining_uses": 3,
+      "consumed_occasions": [],
+      "added_at": "2026-12-04T23:34:44.978Z"
+    },
+    {
+      "message_uuid": "phase-3.1.1",
+      "id": "steer_232f3a9ef852a9cd",
+      "text": "Sample text 6 about the sample app.",
+      "from": "phase",
+      "kind": "feedback",
+      "pinned": false,
+      "remaining_uses": 3,
+      "consumed_occasions": [],
+      "added_at": "2026-12-06T01:19:59.750Z"
+    }
+  ]
+}

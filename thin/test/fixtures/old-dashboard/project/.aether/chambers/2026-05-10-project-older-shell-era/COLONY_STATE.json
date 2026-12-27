@@ -1,0 +1,23 @@
+{
+ "goal": "(goal text removed from this fixture)",
+ "state": "COMPLETED",
+ "milestone": "Crowned Anthill",
+ "milestone_updated_at": "2026-05-10T13:25:01Z",
+ "colony_name": null,
+ "plan": {
+  "phases": [
+   {
+    "status": "completed"
+   },
+   {
+    "status": "completed"
+   },
+   {
+    "status": "completed"
+   },
+   {
+    "status": "completed"
+   }
+  ]
+ }
+}

@@ -1,0 +1,158 @@
+{
+  "hooks": {
+    "PreCompact": [],
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-hook --config \"$AETHER_CONFIG\"",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-write-guard --config \"$AETHER_CONFIG\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-weaver-step --config \"$AETHER_CONFIG\"",
+            "timeout": 600
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-session-start --config \"$AETHER_CONFIG\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" stop-hook --config \"$AETHER_CONFIG\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "^(surveyor|builder|phase-builder|dreamer|questioner|surveyor-layout|surveyor-conventions|surveyor-technical-debt|surveyor-dependencies|security-reviewer|quality-reviewer|edge-case-reviewer|chaos-reviewer|researcher-history|researcher-working-code|researcher-error-trace|researcher-outside-sources|planning-scout|route-setter|oracle|team-builder-1|team-builder-2|team-builder-3|team-builder-4|porter|chaos-sweeper|council-advocate|council-challenger|council-sage|measurer|includer|dependency-checker|keeper|architect|archaeologist|scout|sage|critic|referee|tunneler|warden|guard|tactician|mcp-weaver|biologist|pathfinder|quartermaster|forager-stack|forager-architecture|forager-features|forager-pitfalls|spot-check-reviewer|map-refresher|fixer|probe|ambassador|weaver|chronicler)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-hook --config \"$AETHER_CONFIG\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "^(surveyor|builder|phase-builder|dreamer|questioner|surveyor-layout|surveyor-conventions|surveyor-technical-debt|surveyor-dependencies|security-reviewer|quality-reviewer|edge-case-reviewer|chaos-reviewer|researcher-history|researcher-working-code|researcher-error-trace|researcher-outside-sources|planning-scout|route-setter|oracle|team-builder-1|team-builder-2|team-builder-3|team-builder-4|porter|chaos-sweeper|council-advocate|council-challenger|council-sage|measurer|includer|dependency-checker|keeper|architect|archaeologist|scout|sage|critic|referee|tunneler|warden|guard|tactician|mcp-weaver|biologist|pathfinder|quartermaster|forager-stack|forager-architecture|forager-features|forager-pitfalls|spot-check-reviewer|map-refresher|fixer|probe|ambassador|weaver|chronicler)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-hook --config \"$AETHER_CONFIG\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-hook --config \"$AETHER_CONFIG\"",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-weaver-step --config \"$AETHER_CONFIG\"",
+            "timeout": 600
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" action-ledger --config \"$AETHER_CONFIG\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-session-end --config \"$AETHER_CONFIG\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$AETHER_CLI\" native-prompt --config \"$AETHER_CONFIG\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "\"$AETHER_CLI\" status-line --config \"$AETHER_CONFIG\""
+  },
+  "env": {
+    "PATH": "/Users/alex/.local/share/aether-ts/sample-app/state/legacy-hook-bin:/Users/alex/.codex-5x/packages/standalone/releases/0.163.0-aarch64-apple-darwin/codex-path:/Users/alex/.bun/bin:/opt/homebrew/opt/libxml2/bin:/Users/alex/bin:/Users/alex/.local/bin:/Users/alex/bin:/Users/alex/WORKSPACE/_ALL_AI/bin:/Users/alex/.local/bin:/Library/Frameworks/Python.framework/Versions/3.14/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Applications/Little Snitch.app/Contents/Components:/Users/alex/.codex-5x/tmp/arg0-macos/codex-arg0KfCIEW:/Users/alex/.codex-5x/packages/standalone/releases/0.163.0-aarch64-apple-darwin/codex-path:/Users/alex/.bun/bin:/opt/homebrew/opt/libxml2/bin:/Users/alex/bin:/Users/alex/.local/bin:/Users/alex/WORKSPACE/_ALL_AI/bin:/Library/Frameworks/Python.framework/Versions/3.14/bin:/Users/alex/.cargo/bin:/Applications/iTerm.app/Contents/Resources/utilities:/Users/alex/Library/Application Support/JetBrains/Toolbox/scripts:/Users/alex/.lmstudio/bin:/Users/alex/Library/Application Support/JetBrains/Toolbox/scripts:/Users/alex/.lmstudio/bin",
+    "AETHER_PRESENTATION": "1",
+    "AETHER_CLI": "/Users/alex/.local/share/aether-ts/sample-app/runtime/aether-ts",
+    "AETHER_CONFIG": "/Users/alex/.local/share/aether-ts/sample-app/state/native-config.json"
+  },
+  "extraKnownMarketplaces": {
+    "aether-ts-presentation": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/alex/.local/share/aether-ts/sample-app/runtime/typescript-qualified-6ad5fbeae8ec/node_modules/@aether/ts-workflow-candidate/assets/claude"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "aether-presentation@aether-ts-presentation": true
+  }
+}

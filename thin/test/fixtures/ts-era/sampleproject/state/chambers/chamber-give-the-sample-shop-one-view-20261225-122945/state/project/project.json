@@ -1,0 +1,125 @@
+{
+  "id": "project-5df85b35-27ea-4989-a4e3-9e9c0f334bb8",
+  "started_at": "2026-10-26T17:14:38.034Z",
+  "owner_start_text": "Sample text 7 about the sample app.",
+  "schema_version": 1,
+  "revision": 128,
+  "settings": {
+    "phase_commits": true
+  },
+  "finish": {
+    "id": "6a9ecc51-5c00-4b35-9bf2-7747e34a9ae3",
+    "outcome": "forced-unverified",
+    "at": "2026-12-25T12:28:05.812Z",
+    "unfinished": [
+      "1",
+      "1.1",
+      "2"
+    ],
+    "changelog": "Sample text 8 about the sample app."
+  },
+  "charter": {
+    "status": "approved",
+    "goal": "Sample text 9 about the sample app.",
+    "steps": [
+      "Sample text 10 about the sample app.",
+      "Sample text 11 about the sample app.",
+      "Sample text 12 about the sample app.",
+      "Sample text 13 about the sample app.",
+      "Sample text 14 about the sample app.",
+      "Sample text 15 about the sample app."
+    ],
+    "found": {
+      "built_with": "plain files",
+      "files": 7870,
+      "truncated": false
+    },
+    "approved": {
+      "message_uuid": "b603d1c7-72f8-4d37-9dc1-18e5b3d4d860",
+      "at": "2026-10-26T17:15:55.992Z"
+    }
+  },
+  "plan": {
+    "revision": 2,
+    "saved_at": "2026-11-04T10:37:04.414Z",
+    "phases": [
+      {
+        "id": "phase-1",
+        "number": "1",
+        "name": "Sample text 16 about the sample app.",
+        "tasks": [
+          "Sample text 17 about the sample app.",
+          "Sample text 18 about the sample app.",
+          "Sample text 19 about the sample app."
+        ],
+        "files": [
+          "docs/sample-shop-one-view-findings.md"
+        ],
+        "status": "needs-owner",
+        "resolved_by": "1.1"
+      },
+      {
+        "id": "phase-1.1",
+        "number": "1.1",
+        "name": "Sample text 20 about the sample app.",
+        "tasks": [
+          "Sample text 21 about the sample app.",
+          "Sample text 22 about the sample app."
+        ],
+        "files": [
+          "docs/sample-shop-one-view-findings.md"
+        ],
+        "status": "verified",
+        "resolved_by": null
+      },
+      {
+        "id": "phase-2",
+        "number": "2",
+        "name": "Sample text 23 about the sample app.",
+        "tasks": [
+          "Sample text 24 about the sample app.",
+          "Sample text 25 about the sample app.",
+          "Sample text 26 about the sample app."
+        ],
+        "files": [
+          "dashboard/lib/api-clients/stripe.ts",
+          "dashboard/lib/business/stripe-summary.ts",
+          "dashboard/__tests__/stripe-summary.test.ts",
+          "dashboard/lib/api-clients/tiktok.ts",
+          "dashboard/lib/api-clients/instagram.ts",
+          "dashboard/lib/business/social-summary.ts",
+          "dashboard/__tests__/social-summary.test.ts",
+          "dashboard/lib/business/jobs-summary.ts",
+          "dashboard/__tests__/jobs-summary.test.ts"
+        ],
+        "status": "needs-owner",
+        "resolved_by": "2.1"
+      },
+      {
+        "id": "phase-2.1",
+        "number": "2.1",
+        "name": "Sample text 27 about the sample app.",
+        "tasks": [
+          "Sample text 28 about the sample app.",
+          "Sample text 29 about the sample app.",
+          "Sample text 30 about the sample app.",
+          "Sample text 31 about the sample app.",
+          "Sample text 32 about the sample app."
+        ],
+        "files": [
+          "dashboard/lib/api-clients/stripe.ts",
+          "dashboard/lib/business/stripe-summary.ts",
+          "dashboard/__tests__/stripe-summary.test.ts",
+          "dashboard/lib/api-clients/tiktok.ts",
+          "dashboard/lib/api-clients/instagram.ts",
+          "dashboard/lib/business/social-summary.ts",
+          "dashboard/__tests__/social-summary.test.ts",
+          "dashboard/lib/business/jobs-summary.ts",
+          "dashboard/__tests__/jobs-summary.test.ts"
+        ],
+        "status": "needs-owner",
+        "resolved_by": "2.1.1"
+      }
+    ]
+  }
+}

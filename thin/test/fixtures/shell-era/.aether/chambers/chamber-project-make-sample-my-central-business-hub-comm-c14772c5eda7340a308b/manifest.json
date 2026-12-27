@@ -1,0 +1,31 @@
+{
+  "schema_version": "lifecycle/v1",
+  "archive_id": "archive-c14772c5eda7340a308b",
+  "command": "entomb",
+  "outcome_kind": "archived",
+  "projection_revision": "lifecycle-projection/v1",
+  "manifest_digest": "sha256:84d876e58cd2d8d2e0b276253be88ee822f3709708aacac379d5b2ba9739eb0b",
+  "seal_outcome": {
+    "outcome_id": "seal-0fafb7e49dd8f245a45f-outcome",
+    "disposition": "verified",
+    "transaction_id": "seal-0fafb7e49dd8f245a45f"
+  },
+  "entries": [
+    {
+      "path": "COLONY_STATE.json",
+      "kind": "state",
+      "size": 2757,
+      "source_digest": "sha256:7e6680e584183fd2ba9969e04b7f6b0679d389565445a6aef499aa3baa0682ad",
+      "archive_digest": "sha256:7e6680e584183fd2ba9969e04b7f6b0679d389565445a6aef499aa3baa0682ad",
+      "provenance": "confirmed"
+    },
+    {
+      "path": "CROWNED-ANTHILL.md",
+      "kind": "crowned_report",
+      "size": 841,
+      "source_digest": "sha256:a5f664e30f641b55cf789b269fbaf3f22077e83d59f6cb66724d627b80e2d573",
+      "archive_digest": "sha256:a5f664e30f641b55cf789b269fbaf3f22077e83d59f6cb66724d627b80e2d573",
+      "provenance": "confirmed"
+    }
+  ]
+}

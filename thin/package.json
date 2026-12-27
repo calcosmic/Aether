@@ -1,0 +1,15 @@
+{
+  "name": "aether-colony",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The thin Aether record-keeper: keeps records, draws cards, never decides.",
+  "type": "module",
+  "bin": { "colony": "bin/colony.mjs" },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "typecheck": "node typecheck.mjs",
+    "test": "for f in test/*.test.mjs; do nice -n 15 node --test \"$f\" || exit 1; done"
+  },
+  "engines": { "node": ">=20" }
+}

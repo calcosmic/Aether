@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "goal": "Sample text 33 about the sample app.",
+  "scope": "project",
+  "colony_name": "SampleProject",
+  "colony_version": 0,
+  "state": "COMPLETED",
+  "current_phase": 3,
+  "initialized_at": "2026-09-12T14:26:43.698297+02:00",
+  "milestone": "Crowned Anthill",
+  "milestone_updated_at": "2026-09-14T08:47:55Z",
+  "charter": {
+    "intent": "Sample text 34 about the sample app.",
+    "vision": "Sample text 35 about the sample app.",
+    "governance": "Sample text 36 about the sample app.",
+    "goals": "Sample text 37 about the sample app.",
+    "tech_stack": "Sample text 38 about the sample app.",
+    "key_risks": "Sample text 39 about the sample app.",
+    "constraints": "Sample text 40 about the sample app."
+  },
+  "plan": {
+    "generated_at": "2026-09-12T12:47:48.614084Z",
+    "confidence": 0.72,
+    "phases": [
+      {
+        "id": 1,
+        "name": "Sample text 41 about the sample app.",
+        "description": "Sample text 42 about the sample app.",
+        "status": "completed",
+        "tasks": [
+          {
+            "id": "1.1",
+            "goal": "Sample text 43 about the sample app.",
+            "status": "completed"
+          },
+          {
+            "id": "1.2",
+            "goal": "Sample text 44 about the sample app.",
+            "status": "completed"
+          }
+        ],
+        "success_criteria": [
+          "Sample text 45 about the sample app."
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Sample text 46 about the sample app.",
+        "description": "Sample text 47 about the sample app.",
+        "status": "completed",
+        "tasks": [
+          {
+            "id": "2.1",
+            "goal": "Sample text 48 about the sample app.",
+            "status": "completed"
+          },
+          {
+            "id": "2.2",
+            "goal": "Sample text 49 about the sample app.",
+            "status": "completed"
+          }
+        ],
+        "success_criteria": [
+          "Sample text 50 about the sample app."
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Sample text 51 about the sample app.",
+        "description": "Sample text 52 about the sample app.",
+        "status": "completed",
+        "tasks": [
+          {
+            "id": "3.1",
+            "goal": "Sample text 53 about the sample app.",
+            "status": "completed"
+          },
+          {
+            "id": "3.2",
+            "goal": "Sample text 54 about the sample app.",
+            "status": "completed"
+          }
+        ],
+        "success_criteria": [
+          "Sample text 55 about the sample app."
+        ]
+      }
+    ]
+  },
+  "memory": {
+    "phase_learnings": [],
+    "decisions": [],
+    "instincts": []
+  },
+  "signals": [],
+  "graveyards": []
+}
