@@ -1,0 +1,27 @@
+{
+ "schema_version": "lifecycle/v1",
+ "archive_id": "archive-22f2f79bf065b0d7165b",
+ "command": "entomb",
+ "outcome_kind": "archived",
+ "projection_revision": "lifecycle-projection/v1",
+ "manifest_digest": "sha256:e90661d8111fbb4e8085c4e155e228fcfa318f00a819db7301687291c094d49f",
+ "seal_outcome": {
+  "outcome_id": "seal-967a68bbc575442b850b-outcome",
+  "disposition": "forced_incomplete",
+  "transaction_id": "seal-967a68bbc575442b850b",
+  "owner_reason": "(the owner's reason, removed from this fixture)"
+ },
+ "entries": [],
+ "cross_references": [],
+ "evidence": [],
+ "verification": [],
+ "state_effect": "committed",
+ "transaction": {
+  "id": "entomb-22f2f79bf065b0d7165b",
+  "stage": "verified"
+ },
+ "receipt": {
+  "id": "entomb-22f2f79bf065b0d7165b-receipt"
+ },
+ "provenance": "confirmed"
+}

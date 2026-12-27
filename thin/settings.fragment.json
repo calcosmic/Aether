@@ -1,0 +1,289 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COLONY}} card welcome"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COLONY}} notice",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COLONY}} guard",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COLONY}} spawn hook start"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COLONY}} spawn hook stop"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COLONY}} context rebuild --json"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "{{COLONY}} statusline"
+  },
+  "permissions": {
+    "ask": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(git checkout -- *)",
+      "Bash(git restore *)",
+      "Bash(git branch -D *)",
+      "Bash(git stash drop)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear)",
+      "Bash(git stash clear *)",
+      "Bash(git filter-branch *)",
+      "Bash(git filter-repo *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(rm -r *)",
+      "Bash(rm -R *)",
+      "Bash(sudo *)",
+      "Bash(shred *)",
+      "Bash(dd *)",
+      "Bash(mkfs *)",
+      "Bash(npm publish)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish)",
+      "Bash(pnpm publish *)",
+      "Bash(yarn publish)",
+      "Bash(yarn publish *)",
+      "Bash(yarn npm publish *)",
+      "Bash(bun publish)",
+      "Bash(bun publish *)",
+      "Bash(cargo publish)",
+      "Bash(cargo publish *)",
+      "Bash(gem push *)",
+      "Bash(twine upload *)",
+      "Bash(poetry publish)",
+      "Bash(poetry publish *)",
+      "Bash(goreleaser release)",
+      "Bash(goreleaser release *)",
+      "Bash(gh release *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh repo create *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh workflow run *)",
+      "Bash(docker push *)",
+      "Bash(vercel)",
+      "Bash(vercel *)",
+      "Bash(netlify deploy)",
+      "Bash(netlify deploy *)",
+      "Bash(firebase deploy)",
+      "Bash(firebase deploy *)",
+      "Bash(fly deploy)",
+      "Bash(fly deploy *)",
+      "Bash(flyctl deploy)",
+      "Bash(flyctl deploy *)",
+      "Bash(wrangler deploy)",
+      "Bash(wrangler deploy *)",
+      "Bash(wrangler publish)",
+      "Bash(wrangler publish *)",
+      "Bash(railway up)",
+      "Bash(railway up *)",
+      "Bash(heroku *)",
+      "Bash(eas submit)",
+      "Bash(eas submit *)",
+      "Bash(serverless deploy)",
+      "Bash(serverless deploy *)",
+      "Bash(terraform apply)",
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy)",
+      "Bash(terraform destroy *)",
+      "Bash(tofu apply)",
+      "Bash(tofu apply *)",
+      "Bash(tofu destroy)",
+      "Bash(tofu destroy *)",
+      "Bash(pulumi up)",
+      "Bash(pulumi up *)",
+      "Bash(pulumi destroy)",
+      "Bash(pulumi destroy *)",
+      "Bash(kubectl apply *)",
+      "Bash(kubectl delete *)",
+      "Bash(aws *)",
+      "Bash(gcloud *)",
+      "Bash(az *)",
+      "Bash(stripe *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(npx vercel)",
+      "Bash(npx vercel *)",
+      "Bash(npm run deploy)",
+      "Bash(npm run deploy *)",
+      "Bash(npm run publish)",
+      "Bash(npm run publish *)",
+      "Bash(npm run release)",
+      "Bash(npm run release *)",
+      "Bash(pnpm run deploy)",
+      "Bash(pnpm run deploy *)",
+      "Bash(yarn deploy)",
+      "Bash(yarn deploy *)",
+      "Bash(git commit --no-verify *)",
+      "Bash(git log *--output*)",
+      "Bash(git log *--ext-diff*)",
+      "Bash(git log *--textconv*)",
+      "Bash(git diff *--output*)",
+      "Bash(git diff *--ext-diff*)",
+      "Bash(git diff *--textconv*)",
+      "Bash(find * -delete)",
+      "Bash(find * -delete *)",
+      "Bash(find * -exec rm *)"
+    ],
+    "allow": [
+      "Bash(colony project)",
+      "Bash(colony project *)",
+      "Bash(colony setup)",
+      "Bash(colony setup *)",
+      "Bash(colony playbook)",
+      "Bash(colony playbook *)",
+      "Bash(colony charter)",
+      "Bash(colony charter *)",
+      "Bash(colony decision)",
+      "Bash(colony decision *)",
+      "Bash(colony survey)",
+      "Bash(colony survey *)",
+      "Bash(colony brief)",
+      "Bash(colony brief *)",
+      "Bash(colony scan)",
+      "Bash(colony scan *)",
+      "Bash(colony context)",
+      "Bash(colony context *)",
+      "Bash(colony plan)",
+      "Bash(colony plan *)",
+      "Bash(colony phase)",
+      "Bash(colony phase *)",
+      "Bash(colony spawn)",
+      "Bash(colony spawn *)",
+      "Bash(colony note)",
+      "Bash(colony note *)",
+      "Bash(colony flag)",
+      "Bash(colony flag *)",
+      "Bash(colony shelf)",
+      "Bash(colony shelf *)",
+      "Bash(colony lesson)",
+      "Bash(colony lesson *)",
+      "Bash(colony hive)",
+      "Bash(colony hive *)",
+      "Bash(colony midden)",
+      "Bash(colony midden *)",
+      "Bash(colony grave)",
+      "Bash(colony grave *)",
+      "Bash(colony pref)",
+      "Bash(colony pref *)",
+      "Bash(colony pause)",
+      "Bash(colony pause *)",
+      "Bash(colony resume)",
+      "Bash(colony resume *)",
+      "Bash(colony seal)",
+      "Bash(colony seal *)",
+      "Bash(colony entomb)",
+      "Bash(colony entomb *)",
+      "Bash(colony tunnels)",
+      "Bash(colony tunnels *)",
+      "Bash(colony adopt)",
+      "Bash(colony adopt *)",
+      "Bash(colony report)",
+      "Bash(colony report *)",
+      "Bash(colony savepoint)",
+      "Bash(colony savepoint *)",
+      "Bash(colony doctor)",
+      "Bash(colony doctor *)",
+      "Bash(colony evidence)",
+      "Bash(colony evidence *)",
+      "Bash(colony next)",
+      "Bash(colony next *)",
+      "Bash(colony history)",
+      "Bash(colony history *)",
+      "Bash(colony registry)",
+      "Bash(colony registry *)",
+      "Bash(colony card)",
+      "Bash(colony card *)",
+      "Bash(colony statusline)",
+      "Bash(colony statusline *)",
+      "Bash(colony help)",
+      "Bash(colony help *)",
+      "Bash(colony pheromones)",
+      "Bash(colony pheromones *)",
+      "Bash(colony pheromone)",
+      "Bash(colony pheromone *)",
+      "Bash(colony notes)",
+      "Bash(colony notes *)",
+      "Bash(colony signals)",
+      "Bash(colony signals *)",
+      "Bash(colony flags)",
+      "Bash(colony flags *)",
+      "Bash(colony lessons)",
+      "Bash(colony lessons *)",
+      "Bash(colony status)",
+      "Bash(colony status *)",
+      "Bash(colony check plan)",
+      "Bash(colony check plan *)",
+      "Bash(colony check --help)",
+      "Bash(colony check --help *)",
+      "Bash(colony check run --help)",
+      "Bash(colony check run --help *)",
+      "Bash(colony check list --help)",
+      "Bash(colony check list --help *)",
+      "Bash(git log)",
+      "Bash(git log *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git ls-files)",
+      "Bash(git ls-files *)",
+      "Bash(ls)",
+      "Bash(ls *)"
+    ]
+  },
+  "_about": "Hard stops: pushing, publishing, spending and deletion that cannot be undone are asked about by Claude Code itself through permissions.ask below. Secrets are stopped by the git pre-commit check that colony setup installs. The PreToolUse guard only watches for writes outside the project. permissions.allow lists the record-keeper's own verbs (written by src/build.mjs from the program's verb table): they keep records and draw screens. `colony check` is deliberately not on it, because it runs the project's own test command — Claude Code asks about that once."
+}

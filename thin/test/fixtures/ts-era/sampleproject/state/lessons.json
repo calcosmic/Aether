@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "lesson-4b284aa10bc05dc12928c803a73ef0da1188b9721e796998a4fdfc07a11c5fe6",
+      "normalized_text": "sample text 2 about the sample app",
+      "text": "Sample text 2 about the sample app.",
+      "created_at": "2026-11-15T14:33:28.493Z"
+    },
+    {
+      "id": "lesson-74966710405462e92326c16005af57c54b6e01c069cbeab5fd0d6c026e9a5ec8",
+      "normalized_text": "sample text 4 about the sample app",
+      "text": "Sample text 4 about the sample app.",
+      "created_at": "2026-11-15T14:37:56.908Z"
+    }
+  ]
+}

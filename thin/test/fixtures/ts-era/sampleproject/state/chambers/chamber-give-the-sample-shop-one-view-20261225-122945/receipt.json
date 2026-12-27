@@ -1,0 +1,23 @@
+{
+  "archive_id": "7277643c-1a50-440c-b494-c7ccdee55f6a",
+  "cleared": [
+    "project",
+    "autopilot",
+    "porter",
+    "phase-files-before",
+    "review-ledgers",
+    "safety-points",
+    "phase-end",
+    "outcomes",
+    "critic",
+    "sage",
+    "workflow.sqlite",
+    "workflow.sqlite-wal",
+    "workflow.sqlite-shm"
+  ],
+  "carried": {
+    "notes": 0,
+    "issues": 8
+  },
+  "leftovers": []
+}

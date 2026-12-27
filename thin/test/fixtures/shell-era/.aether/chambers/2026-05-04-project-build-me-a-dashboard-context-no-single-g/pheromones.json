@@ -1,0 +1,47 @@
+{
+  "signals": [
+    {
+      "id": "sig_1777862307_3b0b1965",
+      "type": "FOCUS",
+      "priority": "normal",
+      "source": "init-research",
+      "created_at": "2026-05-04T02:38:27Z",
+      "expires_at": "2026-05-04T15:04:25Z",
+      "active": false,
+      "strength": 1,
+      "content": {
+        "text": "consider adding CI/CD pipeline for automated testing"
+      },
+      "content_hash": "sha256:624a96a60d1a43ac22b5f2b53a61b627e1038bde4123d0cd5d0d26d9418c1e6a",
+      "archived_at": "2026-05-04T15:04:25Z"
+    },
+    {
+      "id": "sig_1777862307_a94d25bb",
+      "type": "FEEDBACK",
+      "priority": "low",
+      "source": "init-research",
+      "created_at": "2026-05-04T02:38:27Z",
+      "expires_at": "2026-05-11T02:38:27Z",
+      "active": true,
+      "strength": 1,
+      "content": {
+        "text": "consider adding a LICENSE file"
+      },
+      "content_hash": "sha256:2ea0fb9f483a62a23f01429b6ab5c908b2d4f436783e1c908d841923076508eb"
+    },
+    {
+      "id": "sig_1777862307_3a942eed",
+      "type": "FEEDBACK",
+      "priority": "low",
+      "source": "init-research",
+      "created_at": "2026-05-04T02:38:27Z",
+      "expires_at": "2026-05-11T02:38:27Z",
+      "active": true,
+      "strength": 1,
+      "content": {
+        "text": "consider adding a README.md for project documentation"
+      },
+      "content_hash": "sha256:0d57e015feeba6dbdfd2f7b166d5d37533586286789b7127b20fce209a8424a5"
+    }
+  ]
+}
