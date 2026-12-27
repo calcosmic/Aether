@@ -1,6 +1,6 @@
 {
   "name": "aether-colony",
-  "version": "2.0.0",
+  "version": "6.0.0",
   "license": "Apache-2.0",
   "description": "Aether: a colony of helper agents for Claude Code and the Codex CLI. One plans, others build, others check.",
   "type": "module",
