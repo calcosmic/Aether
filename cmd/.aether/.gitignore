@@ -1,7 +1,0 @@
-# Aether local state - not versioned
-data/
-checkpoints/
-locks/
-dreams/
-oracle/
-ts-host/node_modules/
