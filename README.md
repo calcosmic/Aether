@@ -2,6 +2,20 @@
 
 <p align="center"><img src="assets/banner.jpg" alt="Aether" width="100%" /></p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/aether-colony"><img src="https://img.shields.io/npm/v/aether-colony?style=flat-square&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/aether-colony"><img src="https://img.shields.io/npm/dm/aether-colony?style=flat-square&label=downloads" alt="npm downloads" /></a>
+  <a href="https://github.com/calcosmic/Aether/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/calcosmic/Aether/ci.yml?branch=main&style=flat-square&label=checks" alt="checks" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-7B3FE4?style=flat-square" alt="License: Apache 2.0" /></a>
+  <a href="https://github.com/calcosmic/Aether/stargazers"><img src="https://img.shields.io/github/stars/calcosmic/Aether?style=flat-square" alt="GitHub stars" /></a>
+  <a href="https://github.com/sponsors/calcosmic"><img src="https://img.shields.io/badge/Sponsor-GitHub-%23ea4aaa?style=flat-square&logo=github" alt="Sponsor" /></a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/helpers-33-purple?style=flat-square" alt="33 helpers" />
+  <img src="https://img.shields.io/badge/commands-57-orange?style=flat-square" alt="57 commands" />
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-blue?style=flat-square" alt="Works with Claude Code and Codex" />
+</p>
+
 Aether turns [Claude Code](https://claude.com/claude-code) or the Codex CLI into a team. A coordinator plans the job, sends specialist AI helpers to build and check it in parallel, and remembers what it learned for next time.
 
 You drive it with a handful of slash commands. A software project runs as a "colony": one helper plans, others build, others check, and a final step closes the project and files it away. Everything it learns is kept in plain files, so the memory survives clearing the chat or starting a new one. You do not need to remember the commands: `/aether-help` lists the everyday ones, and every screen ends with the one to run next.
