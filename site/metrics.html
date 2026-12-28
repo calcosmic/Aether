@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.npmjs.org https://api.github.com https://registry.npmjs.org">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Aether metrics — Downloads and GitHub activity</title>
+  <meta name="description" content="Explore Aether’s npm downloads over time, the current package release and activity on GitHub.">
+  <link rel="icon" href="media/mark.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="metrics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="/" aria-label="Aether home"><img src="media/mark.webp" alt="" width="44" height="37">Aether</a>
+  <nav aria-label="Main">
+    <a class="meet" href="/#colony">The colony</a>
+    <a href="sponsor.html">Sponsor</a>
+    <a href="https://github.com/calcosmic/Aether">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="outline" href="/#install">Install</a>
+  </nav>
+</header>
+<main id="main" class="metrics">
+  <p class="eyebrow">Colony metrics</p>
+  <h1>Aether in <em>numbers.</em></h1>
+  <section aria-labelledby="downloads">
+    <h2 id="downloads">Package downloads</h2>
+    <p id="period">npm · 365 days ending 27 December 2026</p>
+    <p id="chart-help" hidden>Choose a bar to see its dates and download count.</p>
+    <div class="ranges" hidden>
+      <button type="button" data-days="7">7 days</button>
+      <button type="button" data-days="30" aria-pressed="true">30 days</button>
+      <button type="button" data-days="365">365 days</button>
+    </div>
+    <div id="plot" hidden>
+      <p id="reading" role="status"></p>
+      <div id="bars" role="group" aria-label="Downloads by period"></div>
+      <div id="dates"></div>
+    </div>
+    <dl>
+      <div><dt>7 days</dt><dd>536</dd></div>
+      <div><dt>30 days</dt><dd>942</dd></div>
+      <div><dt>365 days</dt><dd>6,016</dd></div>
+    </dl>
+    <p>Downloads include repeat installs and automated builds. One person can account for several downloads.</p>
+  </section>
+  <section aria-labelledby="repository">
+    <h2 id="repository"><a href="https://github.com/calcosmic/Aether">GitHub activity ↗</a></h2>
+    <p id="github-date">Snapshot · 28 December 2026</p>
+    <dl>
+      <div><dt>Stars</dt><dd>9</dd></div>
+      <div><dt>Forks</dt><dd>1</dd></div>
+      <div><dt>Watchers</dt><dd>0</dd></div>
+      <div><dt>Open issues &amp; pull requests</dt><dd>15</dd></div>
+    </dl>
+    <p id="version">npm · aether-colony 6.0.2 · 28 December 2026</p>
+    <a class="more" href="/#install">Install Aether →</a>
+  </section>
+</main>
+<footer><a class="brand" href="/">Aether</a><a href="https://github.com/calcosmic/Aether#readme">Documentation ↗</a><a href="sponsor.html">Sponsor</a><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

@@ -6,13 +6,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const site = fileURLToPath(new URL('../site', import.meta.url));
-const pages = ['index.html', 'sponsor.html'];
+const pages = ['index.html', 'sponsor.html', 'metrics.html'];
 const media = [
   'queen.mp4', 'tunnel.mp4', 'trails.mp4', 'city.mp4', 'colony.mp4', 'forest.mp4', 'developer.mp4',
   'queen.webp', 'city.webp', 'tunnel.webp', 'mark.webp', 'queen-portrait.webp',
   'builder-portrait.webp', 'scout-portrait.webp', 'watcher-portrait.webp', 'keeper-portrait.webp',
 ].map(name => 'media/' + name);
-const allowed = new Set([...pages, ...media, 'CNAME', 'styles.css', 'films.js', 'guide.js']);
+const allowed = new Set([...pages, ...media, 'CNAME', 'styles.css', 'films.js', 'guide.js', 'metrics.js']);
 
 function inventory(root) {
   const files = new Set();
@@ -60,7 +60,8 @@ for (const page of pages) test(page + ' loads local assets and links securely', 
   assert.deepEqual(policy.split(';').map(rule => rule.trim()).sort(), [
     "base-uri 'none'", "default-src 'none'", "form-action 'none'", "img-src 'self'",
     "media-src 'self'", "script-src 'self'", "style-src 'self'",
-  ]);
+    ...(page === 'metrics.html' ? ['connect-src https://api.npmjs.org https://api.github.com https://registry.npmjs.org'] : []),
+  ].sort());
 });
 
 test('private files and symlinks under approved names stop publication', t => {
