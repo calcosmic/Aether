@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/aether-colony"><img src="https://img.shields.io/npm/v/aether-colony?style=flat-square&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/aether-colony"><img src="https://img.shields.io/npm/d18m/aether-colony?style=flat-square&label=total%20downloads" alt="total npm downloads" /></a>
   <a href="https://www.npmjs.com/package/aether-colony"><img src="https://img.shields.io/npm/dm/aether-colony?style=flat-square&label=downloads" alt="npm downloads" /></a>
   <a href="https://github.com/calcosmic/Aether/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/calcosmic/Aether/ci.yml?branch=main&style=flat-square&label=checks" alt="checks" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-7B3FE4?style=flat-square" alt="License: Apache 2.0" /></a>
