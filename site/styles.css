@@ -94,6 +94,39 @@ details p{margin:0 0 24px 37px;font-size:16px}
 details img{position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);width:41vw;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 3px 3px}
 footer{font-size:15px;flex-wrap:wrap;padding-block:42px}
 footer .brand{margin-right:auto}
+.metrics{padding:150px var(--edge) 60px;background:linear-gradient(#08090888,#0c0d0c 460px),url(media/city.webp) top center/100% auto no-repeat}
+.metrics h1{font-size:clamp(54px,8vw,144px);margin-bottom:50px}
+.metrics section{background:var(--ink);padding:clamp(20px,4vw,70px);border:1px solid #fff3;margin:24px auto}
+.metrics h2{font-size:clamp(32px,4vw,68px);margin:0 0 12px}
+.metrics h2 a{text-decoration:none}
+.metrics section p,#dates{color:#d7d4cc;font-size:15px}
+.metrics dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:20px;margin:30px 0;border-top:1px solid #fff4;padding-top:24px}
+.metrics dt{font-size:15px}
+.metrics dd{margin:4px 0 0;font:44px Georgia;color:var(--gold)}
+.metrics .more{color:var(--gold);margin-top:16px}
+.ranges,#dates,#bars{display:flex}
+.ranges{gap:6px;margin:26px 0 16px;flex-wrap:wrap}
+.ranges button{font-size:14px;background:transparent;border:1px solid #fff5;padding:0 14px;min-height:44px;border-radius:24px}
+.ranges [aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#plot #reading{color:var(--gold);font:15px/1.5 monospace;min-height:3em}
+#bars{height:220px;gap:clamp(2px,.45vw,8px);border-bottom:1px solid #fff4;background:repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),#fff2 calc(25% - 1px) 25%)}
+#bars button{border:0;padding:0;min-width:0;flex:1;display:flex;align-items:end;background:#fff1}
+#bars span{width:100%;background:#ce8a43;border-radius:3px 3px 0 0}
+#bars [aria-current] span{background:var(--gold)}
+#bars [aria-current]{background:#ffbd6033}
+#dates{justify-content:space-between;margin-top:8px}
+@media(max-width:720px){
+  .metrics{padding-top:110px}
+  .metrics dl{grid-template-columns:repeat(2,1fr)}
+  .metrics dd{font-size:34px}
+  nav:has(.stats-link) a[href^="https://github.com"]{display:none}
+  #plot #reading{margin-bottom:12px}
+  .ranges button{font-size:13px;padding:0 9px}
+  #bars{overflow-x:auto}
+  #bars button:focus-visible{outline-offset:-3px}
+  #bars button{min-width:24px}
+  #dates{font-size:12px}
+}
 @media(max-width:900px){
   .intro{max-width:60%}
   .hero video{width:88%}
