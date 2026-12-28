@@ -76,6 +76,9 @@ pre button:hover{border-color:var(--gold)}
 }
 .colony{background:var(--paper);color:var(--ink);padding:clamp(60px,8vw,160px) var(--edge);position:relative;min-height:60vw}
 .colony>div{width:45%;max-width:660px}
+@media(min-width:721px){
+  .colony:not(:has(details[open]))::after{content:"";position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);width:41vw;aspect-ratio:1;background:url(media/queen-portrait.webp) center/cover;border-radius:50% 50% 3px 3px}
+}
 .colony .eyebrow,.colony em,summary span{color:#934313}
 h2{font-size:clamp(48px,5.5vw,118px);margin:22px 0}
 .colony div>p:not(.eyebrow){margin-bottom:30px;max-width:415px}
@@ -123,10 +126,18 @@ footer .brand{margin-right:auto}
   footer .brand{width:100%}
 }
 @media(max-width:390px){
-  .outline{display:none}
+  nav{gap:10px;font-size:13px}
+  .outline{padding:0 10px}
+  header{gap:8px}
+  nav span{display:none}
   .actions{gap:12px;font-size:13px}
   .actions span{font-size:16px}
   [data-scene]{display:none}
+}
+@media(max-width:350px){
+  .brand img{display:none}
+  .support h1{font-size:60px}
+  .actions{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

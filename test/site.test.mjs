@@ -53,7 +53,14 @@ test('Pages contains only reviewed files, including all dynamically loaded films
 
 for (const page of pages) test(page + ' loads local assets and links securely', () => {
   const files = inventory(site);
-  checkLinks(fs.readFileSync(join(site, page), 'utf8'), files, page);
+  const html = fs.readFileSync(join(site, page), 'utf8');
+  checkLinks(html, files, page);
+  const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/i)?.[1];
+  assert.ok(policy, 'Missing content security policy');
+  assert.deepEqual(policy.split(';').map(rule => rule.trim()).sort(), [
+    "base-uri 'none'", "default-src 'none'", "form-action 'none'", "img-src 'self'",
+    "media-src 'self'", "script-src 'self'", "style-src 'self'",
+  ]);
 });
 
 test('private files and symlinks under approved names stop publication', t => {
