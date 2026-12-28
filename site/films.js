@@ -31,7 +31,7 @@
       const name = playlist ? scenes[index][0] : section.dataset.film;
       if (!video.src) video.src = 'media/' + name + '.mp4';
       video.play().catch(error => {
-        if (error.name !== 'AbortError') setPaused(true);
+        if (error.name !== 'AbortError') showPoster();
       });
     }
 
@@ -44,6 +44,11 @@
       video.removeAttribute('data-ready');
       video.removeAttribute('src');
       video.load();
+    }
+
+    function showPoster() {
+      reset();
+      setPaused(true);
     }
 
     if (playlist) {
@@ -65,10 +70,7 @@
     }
 
     video.addEventListener('playing', () => video.toggleAttribute('data-ready', true));
-    video.addEventListener('error', () => {
-      reset();
-      setPaused(true);
-    });
+    video.addEventListener('error', showPoster);
     toggle.addEventListener('click', () => setPaused(!paused));
     reduced.addEventListener('change', () => {
       if (reduced.matches) setPaused(true);
