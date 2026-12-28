@@ -1,8 +1,12 @@
 # Aether
 
-![Aether](AetherBanner.png)
+<p align="center"><img src="assets/banner.jpg" alt="Aether" width="100%" /></p>
 
-Aether is a set of slash commands for [Claude Code](https://claude.com/claude-code). It runs a software project as a "colony" of specialised helper agents: one plans, others build, others check, and a final step closes the project and files it away. Everything it learns about a project is kept in plain files, so the memory survives clearing the chat or starting a new one.
+Aether turns [Claude Code](https://claude.com/claude-code) or the Codex CLI into a team. A coordinator plans the job, sends specialist AI helpers to build and check it in parallel, and remembers what it learned for next time.
+
+You drive it with a handful of slash commands. A software project runs as a "colony": one helper plans, others build, others check, and a final step closes the project and files it away. Everything it learns is kept in plain files, so the memory survives clearing the chat or starting a new one. You do not need to remember the commands: `/aether-help` lists the everyday ones, and every screen ends with the one to run next.
+
+<p align="center"><img src="assets/ants.jpg" alt="The colony: a coordinator at the centre, with builders, checkers, researchers, planners and other specialist helpers around it" width="640" /></p>
 
 Status: new and lightly proven. It has been tried on a few projects and not by many people, so expect rough edges. Back up anything you care about, and try it on a copy of a project first.
 
@@ -50,6 +54,8 @@ npx aether-colony uninstall
 (That runs `sh ~/.local/share/aether-colony-restore/restore.sh`, the restore script the installer wrote.)
 
 This removes everything the installer laid under your home and puts back any files it replaced. Projects keep their own `.colony/` folders and their entries in `.claude/settings.json`; delete those by hand if you want them gone.
+
+<p align="center"><img src="assets/colony-art.jpg" alt="Helpers building, checking and recording work around the coordinator" width="80%" /></p>
 
 ## The first five commands
 
@@ -120,3 +126,5 @@ Apache-2.0. See `LICENSE`, and `DISCLAIMER.md` before you rely on it.
 ## The earlier Aether
 
 Before version 6, Aether was a Go program (and, before that, a set of shell scripts) with `/ant-…` commands. That code is no longer on the main branch. It is kept whole in this repository's history: the tag `last-go-version` is its final state, and its published releases and the older `aether-colony` versions on npm (for example `npx aether-colony@1`) still work as they did. It gets no further updates.
+
+<p align="center"><img src="assets/logo.jpg" alt="Aether logo" width="90" /></p>
